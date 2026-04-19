@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Para Oriana Yemailin</title>
+    <style>
+        body { 
+            background-color: #050505; color: #ffffff; margin: 0; font-family: serif;
+            display: flex; justify-content: center; align-items: center;
+            min-height: 100vh; overflow: hidden;
+        }
+
+        /* --- PANTALLA DE CARGA --- */
+        #loader {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: #000; display: flex; flex-direction: column;
+            justify-content: center; align-items: center; z-index: 1000;
+        }
+        #loader h3 { color: #d4af37; margin-bottom: 20px; font-style: italic; font-size: 1.2rem; text-align: center; padding: 0 20px; }
+        #barra-progreso { width: 70%; height: 4px; background: rgba(212,175,55,0.2); border-radius: 10px; overflow: hidden; }
+        #llenado { width: 0%; height: 100%; background: #d4af37; box-shadow: 0 0 10px #d4af37; transition: width 0.1s; }
+
+        /* --- ESCENA PRINCIPAL --- */
+        #pantalla-inicio { text-align: center; width: 90%; max-width: 450px; display: none; }
+        h1 { color: #d4af37; font-size: 1.8rem; text-shadow: 0 0 15px rgba(212,175,55,0.7); }
+
+        #escena-principal { 
+            display: none; width: 85%; max-width: 450px; padding: 25px; text-align: center;
+            background-color: rgba(10, 10, 10, 0.95); border: 2px solid #d4af37; border-radius: 15px;
+            box-shadow: 0 0 20px rgba(212, 175, 55, 0.3); z-index: 10;
+        }
+
+        #texto-animado { font-size: 1.05rem; line-height: 1.7; color: #e0e0e0; text-align: left; }
+
+        .corazon { 
+            position: absolute; color: #d4af37; text-shadow: 0 0 10px #d4af37;
+            font-size: 20px; z-index: 1; pointer-events: none; will-change: transform;
+            animation: flotar linear forwards; 
+        }
+
+        @keyframes flotar { 0% { transform: translateY(110vh) rotate(0deg); opacity: 1; } 100% { transform: translateY(-20vh) rotate(360deg); opacity: 0; } }
+
+        /* --- GALERÍA CON FRASES --- */
+        #galeria-contenedor { display: none; margin-top: 20px; text-align: center; }
+        .foto-galeria { max-width: 100%; max-height: 60vh; border-radius: 10px; border: 2px solid #d4af37; display: none; cursor: pointer; }
+        #frase-foto { color: #d4af37; font-style: italic; margin-top: 15px; min-height: 3rem; font-size: 1.1rem; line-height: 1.4; }
+
+        #boton-play, #boton-reiniciar { background: transparent; border: 2px solid #d4af37; color: #d4af37; padding: 12px 30px; font-size: 1.2rem; cursor: pointer; border-radius: 8px; }
+        #boton-galeria { display: none; margin-top: 20px; background: #d4af37; color: #000; border: none; padding: 12px 25px; border-radius: 20px; font-weight: bold; cursor: pointer; animation: latido 1.5s infinite; }
+        @keyframes latido { 0% { transform: scale(1); } 50% { transform: scale(1.05); } 100% { transform: scale(1); } }
+        #contador { font-size: 0.85rem; color: #d4af37; border-top: 1px solid rgba(212, 175, 55, 0.3); padding-top: 15px; margin-top: 15px; font-weight: bold; }
+    </style>
+</head>
+<body>
+
+    <div id="loader">
+        <h3>Cargando una sorpresa para:<br>Oriana Yemailin Martínez López...</h3>
+        <div id="barra-progreso"><div id="llenado"></div></div>
+    </div>
+
+    <div id="pantalla-inicio">
+        <h1>Una sorpresa para ti...</h1>
+        <button id="boton-play">Abrir con Amor</button>
+    </div>
+
+    <div id="escena-principal">
+        <div id="contenido-carta">
+            <h2 style="color:#d4af37;">You Are Not Alone</h2>
+            <div id="texto-animado"></div>
+            <div id="contador" style="display:none;"></div>
+            <button id="boton-galeria" onclick="mostrarGaleria()">📸 Ver Nuestra Galería</button>
+        </div>
+
+        <div id="galeria-contenedor">
+            <img src="Foto1.png" class="foto-galeria" id="f1">
+            <img src="Foto2.jpg" class="foto-galeria" id="f2">
+            <img src="Foto3.png" class="foto-galeria" id="f3">
+            <img src="Foto4.jpg" class="foto-galeria" id="f4">
+            <img src="Foto5.jpg" class="foto-galeria" id="f5">
+            <img src="Foto6.jpg" class="foto-galeria" id="f6">
+            <div id="frase-foto"></div>
+            <p id="instruccion-galeria" style="font-size: 0.7rem; color: #d4af37; margin-top: 5px;">(Toca la foto para ver la siguiente)</p>
+            <button id="boton-reiniciar" onclick="location.reload()" style="display:none; margin-top:15px;">❤️ Volver al Inicio</button>
+        </div>
+    </div>
+
+    <audio id="musica-mj" loop><source src="musica.mp3" type="audio/mpeg"></audio>
+
+    <script>
+        let llenado = document.getElementById('llenado');
+        let porc = 0;
+        let intCar = setInterval(() => {
+            porc += 2;
+            llenado.style.width = porc + "%";
+            if(porc >= 100) {
+                clearInterval(intCar);
+                setTimeout(() => {
+                    document.getElementById('loader').style.display = 'none';
+                    document.getElementById('pantalla-inicio').style.display = 'block';
+                }, 500);
+            }
+        }, 50);
+
+        const btn = document.getElementById('boton-play');
+        const musica = document.getElementById('musica-mj');
+        const inicio = document.getElementById('pantalla-inicio');
+        const escena = document.getElementById('escena-principal');
+        const cajaTexto = document.getElementById('texto-animado');
+        const contadorElemento = document.getElementById('contador');
+        const btnGaleria = document.getElementById('boton-galeria');
+        const fraseElemento = document.getElementById('frase-foto');
+
+        const fechaInicio = new Date(2025, 5, 25, 19, 34, 0); 
+        const mensaje = "Desde que llegaste a mi vida, entendí que los momentos más simples se vuelven mágicos si estoy a tu lado 🩷. No solo eres mi novia, eres mi refugio y mi paz, esa persona que con una sonrisa tiene el poder de calmar cualquier tormenta en mi mundo 💫. Gracias por elegirme, por tu paciencia infinita y por enseñarme lo que es el amor de verdad. Eres la luz que guía mis días, la calma en mis tormentas y el sueño que nunca quiero terminar. Como dice esta canción, quiero que siempre lleves grabado en el corazón que nunca estarás sola. Mi mano siempre estará lista para sostener la tuya, mis oídos para escucharte y mi amor para cuidarte pase lo que pase. Eres mi presente y el futuro que quiero construir cada día 🩷. No hay palabras suficientes para expresar cuánto te amo, pero espero que este detalle te recuerde que mi corazón te pertenece por completo, hoy, mañana y siempre. Eres mi todo 💫.";
+
+        const frasesFotos = [
+            "Nuestra primera playa... entre olas que casi nos ahogan y risas, entendí que contigo cualquier aventura vale la pena. 🌊🩷",
+            "Ese día en casa donde nuestras almas se conectaron mucho más allá de lo físico. Una conexión única que solo tú y yo entendemos. ✨",
+            "Una de tus fotos favoritas, y la mía también, porque se nos nota en la mirada lo mucho que nos pertenecemos. 💫",
+            "Momentos simples, filtros locos y una felicidad que solo tú logras despertar en mí con solo existir. 😊",
+            "Amo cada centímetro de ti. Para mis ojos y mis manos, tu cuerpo es la perfección hecha mujer; eres hermosa tal como eres. 🩷🔥",
+            "Cuando solo éramos amigos y yo ya moría por besarte... no sabía que ese beso robado sería el inicio de mi felicidad eterna. 💋"
+        ];
+
+        function crearCorazon() {
+            const c = document.createElement('div');
+            c.classList.add('corazon');
+            c.innerHTML = (Math.random() > 0.5) ? '❤' : '💫'; 
+            c.style.left = Math.random() * 100 + 'vw';
+            c.style.animationDuration = (Math.random() * 2 + 2) + 's';
+            document.body.appendChild(c);
+            setTimeout(() => c.remove(), 4000);
+        }
+
+        function actualizarContador() {
+            const ahora = new Date();
+            const diff = ahora - fechaInicio;
+            const d = Math.floor(diff / 86400000);
+            const h = Math.floor((diff / 3600000) % 24);
+            const m = Math.floor((diff / 60000) % 60);
+            const s = Math.floor((diff / 1000) % 60);
+            contadorElemento.innerHTML = `Llevamos juntos: ${d}d, ${h}h, ${m}m, ${s}s`;
+        }
+
+        btn.onclick = function() {
+            document.body.style.backgroundImage = "linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), url('fondoOY.png')";
+            document.body.style.backgroundSize = "cover";
+            inicio.style.display = 'none';
+            escena.style.display = 'block';
+            musica.play();
+            setInterval(crearCorazon, 250);
+            setInterval(actualizarContador, 1000);
+            contadorElemento.style.display = 'block';
+
+            let i = 0;
+            cajaTexto.innerHTML = "";
+            function escribir() {
+                if (i < mensaje.length) {
+                    cajaTexto.innerHTML += mensaje.charAt(i);
+                    i++;
+                    setTimeout(escribir, 45);
+                } else {
+                    btnGaleria.style.display = 'inline-block';
+                }
+            }
+            escribir();
+        };
+
+        let fotoActual = 1;
+        function mostrarGaleria() {
+            document.getElementById('contenido-carta').style.display = 'none';
+            document.getElementById('galeria-contenedor').style.display = 'block';
+            cambiarFoto();
+        }
+
+        function cambiarFoto() {
+            for(let i=1; i<=6; i++) { document.getElementById('f'+i).style.display = 'none'; }
+            if (fotoActual > 6) {
+                fraseElemento.innerHTML = "¡Te amo infinitamente, Oriana! ❤️";
+                document.getElementById('instruccion-galeria').style.display = 'none';
+                document.getElementById('boton-reiniciar').style.display = 'inline-block';
+                return;
+            }
+            const imgEl = document.getElementById('f'+fotoActual);
+            imgEl.style.display = 'block';
+            fraseElemento.innerHTML = frasesFotos[fotoActual - 1];
+            imgEl.onclick = function() { fotoActual++; cambiarFoto(); };
+        }
+    </script>
+</body>
+</html>
+

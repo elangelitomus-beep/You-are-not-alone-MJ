@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Para Mi Único Amor</title>
+    <style>
+        body { 
+            /* Inicio con fondo negro puro */
+            background-color: #050505; 
+            color: #ffffff; 
+            margin: 0; 
+            font-family: serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            /* Transición para que el fondo aparezca suavemente */
+            transition: background 1.5s ease;
+        }
+
+        #pantalla-inicio { text-align: center; width: 90%; max-width: 450px; }
+
+        h1 { color: #d4af37; font-size: 1.8rem; text-shadow: 0 0 10px rgba(212,175,55,0.6); margin-bottom: 25px; }
+        h2 { color: #d4af37; font-style: italic; font-size: 1.5rem; margin-bottom: 20px; }
+
+        #boton-play { 
+            background: transparent; 
+            border: 2px solid #d4af37; 
+            color: #d4af37; 
+            padding: 12px 30px; 
+            font-size: 1.2rem;
+            cursor: pointer;
+            border-radius: 8px;
+            transition: 0.3s;
+        }
+        #boton-play:hover { background: #d4af37; color: #050505; }
+
+        #escena-principal { 
+            display: none; 
+            width: 85%; 
+            max-width: 450px; 
+            padding: 30px; 
+            text-align: center;
+            /* Caja gris oscura con transparencia */
+            background-color: rgba(20, 20, 20, 0.8); 
+            border: 2px solid #d4af37; 
+            border-radius: 15px;
+            box-shadow: 0 0 20px rgba(212, 175, 55, 0.4);
+            margin: 20px auto;
+        }
+
+        #texto-animado { font-size: 1.1rem; line-height: 1.7; color: #e0e0e0; text-align: left; }
+
+        .musica-control { position: fixed; bottom: 15px; font-size: 0.8rem; color: rgba(212,175,55,0.7); background: none; border: none; }
+    </style>
+</head>
+<body>
+
+    <div id="pantalla-inicio">
+        <h1>Una sorpresa para ti...</h1>
+        <button id="boton-play">Abrir con Amor</button>
+    </div>
+
+    <div id="escena-principal">
+        <h2>You Are Not Alone</h2>
+        <div id="texto-animado"></div>
+        <button class="musica-control" onclick="document.getElementById('musica-mj').play()">🎵 Si no escuchas, toca aquí</button>
+    </div>
+
+    <audio id="musica-mj" loop>
+        <source src="musica.mp3" type="audio/mpeg">
+    </audio>
+
+    <script>
+        const btn = document.getElementById('boton-play');
+        const musica = document.getElementById('musica-mj');
+        const inicio = document.getElementById('pantalla-inicio');		
+        const escena = document.getElementById('escena-principal');
+        const cajaTexto = document.getElementById('texto-animado');
+
+        const mensaje = "Mi amor, escribo esto porque a veces las palabras no alcanzan para decirte lo que significas para mí. Eres la luz de mis ojos y mi paz en medio de la tormenta. Como dice esta canción de Michael, quiero que sientas que nunca estarás sola. Yo estoy aquí contigo para cuidarte, para escucharte y para quedarme a tu lado pase lo que pase. Eres mi razón de sonreír cada mañana y mi último pensamiento al dormir. Gracias por ser mi novia, por tu paciencia y por amarme de esta forma tan especial. Te amo más de lo que imaginas, hoy y siempre. ❤️";
+
+        btn.onclick = function() {
+            // 1. CAMBIAR EL FONDO (Aquí ponemos la imagen con 60% de oscuridad)
+            // El primer valor rgba(0,0,0,0.6) es el que da la oscuridad.
+            document.body.style.backgroundImage = "linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)), url('fondoOY.png')";
+            document.body.style.backgroundSize = "cover";
+            document.body.style.backgroundPosition = "center";
+
+            // 2. MOSTRAR CARTA
+            inicio.style.display = 'none';
+            escena.style.display = 'block';
+            
+            musica.play().catch(e => console.log("Bloqueado"));
+
+            let i = 0;
+            cajaTexto.innerHTML = "";
+            function escribir() {
+                if (i < mensaje.length) {
+                    cajaTexto.innerHTML += mensaje.charAt(i);
+                    i++;
+                    setTimeout(escribir, 70);
+                }
+            }
+            escribir();
+        };
+    </script>
+</body>
+</html>
+

@@ -1,0 +1,55 @@
+body {
+    background-color: #0a0a0a;
+    color: #ffffff;
+    margin: 0;
+    font-family: 'Times New Roman', serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+}
+
+#pantalla-inicio {
+    text-align: center;
+}
+
+h1 {
+    color: #d4af37;
+    font-weight: 300;
+    margin-bottom: 30px;
+}
+
+#boton-play {
+    background: transparent;
+    border: 1px solid #d4af37;
+    color: #d4af37;
+    padding: 12px 40px;
+    font-size: 1rem;
+    border-radius: 30px;
+    cursor: pointer;
+    box-shadow: 0 0 10px rgba(212,175,55,0.3);
+}
+
+.contenedor-carta {
+    width: 90%;
+    max-width: 400px;
+    padding: 30px;
+    background: rgba(255, 255, 255, 0.03);
+    border-radius: 10px;
+    border: 1px solid rgba(212, 175, 55, 0.2);
+}
+
+.titulo-mj {
+    color: #d4af37;
+    text-align: center;
+    font-style: italic;
+}
+
+#texto-animado {
+    font-size: 1.15rem;
+    line-height: 1.8;
+    text-align: justify;
+}
+
+.oculto { display: none; }
+
